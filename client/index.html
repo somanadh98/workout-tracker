@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Tracker - Auth</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="auth-shell">
+      <div class="card auth-card">
+        <h1>Fitness Tracker</h1>
+        <p class="muted">Track workouts, nutrition, and progress smartly.</p>
+
+        <div class="tabs">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="registerTab" class="tab">Register</button>
+        </div>
+
+        <form id="authForm">
+          <div class="grid-2">
+            <label id="nameWrap" class="hidden">
+              Name
+              <input type="text" id="name" />
+            </label>
+            <label id="goalWrap" class="hidden">
+              Goal
+              <select id="goal">
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>Maintenance</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-2">
+            <label id="heightWrap" class="hidden">
+              Height (cm)
+              <input type="number" id="height" />
+            </label>
+            <label id="weightWrap" class="hidden">
+              Weight (kg)
+              <input type="number" id="weight" />
+            </label>
+          </div>
+          <label>
+            Email
+            <input type="email" id="email" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required />
+          </label>
+          <button class="btn-primary" type="submit">Continue</button>
+        </form>
+        <p id="authMsg" class="status"></p>
+      </div>
+    </div>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

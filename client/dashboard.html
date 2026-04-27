@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="theme-dark" id="appBody">
+    <header class="topbar">
+      <h1>Fitness Tracker Dashboard</h1>
+      <div class="topbar-actions">
+        <button id="themeToggle">Dark/Light</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="cards" id="cards"></section>
+
+      <section class="grid-2">
+        <div class="card">
+          <h3 id="workoutFormTitle">Add Workout</h3>
+          <form id="workoutForm" class="stack">
+            <input id="workoutId" type="hidden" />
+            <input id="exercise" placeholder="Exercise name" required />
+            <select id="category">
+              <option>Push</option>
+              <option>Pull</option>
+              <option>Legs</option>
+              <option>Cardio</option>
+            </select>
+            <div class="grid-3">
+              <input id="sets" type="number" placeholder="Sets" required />
+              <input id="reps" type="number" placeholder="Reps" required />
+              <input id="weightL" type="number" placeholder="Weight" required />
+            </div>
+            <input id="duration" type="number" placeholder="Duration (min)" required />
+            <input id="wDate" type="date" required />
+            <input id="notes" placeholder="Notes (optional)" />
+            <button id="saveWorkoutBtn" class="btn-primary">Save Workout</button>
+            <button id="cancelEditBtn" type="button" class="hidden">Cancel Edit</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Track Meal</h3>
+          <form id="mealForm" class="stack">
+            <select id="mealSelect"></select>
+            <input id="mDate" type="date" required />
+            <button class="btn-primary">Add Meal</button>
+          </form>
+          <p id="mealSuggestion" class="muted"></p>
+          <p id="workoutSuggestion" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <h3>Analytics</h3>
+          <canvas id="calorieChart"></canvas>
+          <canvas id="frequencyChart"></canvas>
+          <canvas id="categoryChart"></canvas>
+          <canvas id="volumeChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Workout History</h3>
+          <input id="searchWorkout" placeholder="Search exercise" />
+          <table id="workoutTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Category</th>
+                <th>Calories</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="topbar-actions">
+            <button id="prevPage">Prev</button>
+            <span id="pageInfo" class="muted"></span>
+            <button id="nextPage">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <h3>Goals & Targets</h3>
+          <form id="goalForm" class="stack">
+            <select id="goalType">
+              <option value="weight_target">Weight Target</option>
+              <option value="strength_target">Strength Target</option>
+            </select>
+            <input id="targetValue" type="number" placeholder="Target value" />
+            <input id="currentValue" type="number" placeholder="Current value" />
+            <button class="btn-primary">Save Goal</button>
+          </form>
+          <ul id="goalList"></ul>
+        </div>
+        <div class="card">
+          <h3>Weekly Planner + Reminders</h3>
+          <form id="planForm" class="stack">
+            <select id="planDay">
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+            <input id="plannedWorkout" placeholder="Planned workout" required />
+            <button class="btn-primary">Add Plan</button>
+          </form>
+          <ul id="planList"></ul>
+          <div class="grid-2">
+            <input id="exportFrom" type="date" />
+            <input id="exportTo" type="date" />
+          </div>
+          <button id="exportBtn">Export Workouts CSV</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
